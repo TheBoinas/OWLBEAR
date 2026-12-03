@@ -1,0 +1,25 @@
+{
+  "name": "C.R.I.S. Owlbear Integration",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "action": {
+    "title": "C.R.I.S.",
+    "icon": "./icon.svg",
+    "popover": "./",
+    "height": 600,
+    "width": 400
+  },
+  "context_menu": [
+    {
+      "id": "com.cris.link-character",
+      "title": "Vincular / Ver Ficha C.R.I.S.",
+      "icons": [
+        {
+          "icon": "/icon.svg",
+          "filter": "item",
+          "contexts": ["CHARACTER"]
+        }
+      ]
+    }
+  ]
+}
