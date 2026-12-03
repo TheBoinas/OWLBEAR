@@ -4,8 +4,8 @@
   "manifest_version": 1,
   "action": {
     "title": "C.R.I.S.",
-    "icon": "/OWLBEAR/icon.svg",
-    "popover": "OWLBEAR/index.html",
+    "icon": "/icon.svg",
+    "popover": "/index.html",
     "height": 600,
     "width": 400
   }
