@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
 import OBR from "@owlbear-rodeo/sdk";
-import { getCharacterFromToken, type LinkedCrisCharacter } from "./crisMetadata";
+import { getCharacterFromToken, type FichasOpCharacter } from "./fichasOpMetadata";
 
 export function useOwlbearSync() {
   const [selectedTokenId, setSelectedTokenId] = useState<string | null>(null);
-  const [linkedCharacter, setLinkedCharacter] = useState<LinkedCrisCharacter | null>(null);
+  const [tokenName, setTokenName] = useState<string>("");
+  const [character, setCharacter] = useState<FichasOpCharacter | null>(null);
 
   useEffect(() => {
     OBR.onReady(async () => {
-      // 1. Cria o item no menu de contexto e já define o onClick dele
       await OBR.contextMenu.create({
-        id: "com.cris.link-character",
+        id: "com.fichasop.open-sheet",
         icons: [
           {
-            icon: "/icon.svg",
-            label: "Vincular / Ver Ficha C.R.I.S.",
+            icon: "https://theboinas.github.io/OWLBEAR/icon.svg",
+            label: "Ficha FichasOP",
             filter: {
               every: [{ key: "layer", value: "CHARACTER" }],
             },
@@ -24,28 +24,41 @@ export function useOwlbearSync() {
           if (context.items.length > 0) {
             const token = context.items[0];
             setSelectedTokenId(token.id);
-            setLinkedCharacter(getCharacterFromToken(token));
+            setTokenName(token.name);
+            setCharacter(getCharacterFromToken(token));
             await OBR.action.open();
           }
         },
       });
 
-      // 2. Escuta quando o usuário clica/seleciona tokens no mapa
+      // Atualiza ao selecionar outro token
       OBR.player.onChange(async (player) => {
         if (!player.selection || player.selection.length === 0) {
           setSelectedTokenId(null);
-          setLinkedCharacter(null);
+          setCharacter(null);
           return;
         }
-
         const items = await OBR.scene.items.getItems([player.selection[0]]);
         if (items.length > 0) {
           setSelectedTokenId(items[0].id);
-          setLinkedCharacter(getCharacterFromToken(items[0]));
+          setTokenName(items[0].name);
+          setCharacter(getCharacterFromToken(items[0]));
         }
+      });
+
+      // Mantém PV/PE/SAN sincronizados em tempo real quando editados
+      OBR.scene.items.onChange((items) => {
+        setSelectedTokenId((currentId) => {
+          if (!currentId) return null;
+          const updated = items.find((i) => i.id === currentId);
+          if (updated) {
+            setCharacter(getCharacterFromToken(updated));
+          }
+          return currentId;
+        });
       });
     });
   }, []);
 
-  return { selectedTokenId, linkedCharacter };
+  return { selectedTokenId, tokenName, character };
 }
