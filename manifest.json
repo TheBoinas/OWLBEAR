@@ -1,12 +1,12 @@
 {
-  "name": "C.R.I.S. Owlbear Integration",
+  "name": "FichasOP - Owlbear Sync",
   "version": "1.0.0",
   "manifest_version": 1,
   "action": {
-    "title": "C.R.I.S.",
-    "icon": "/icon.svg",
-    "popover": "/index.html",
-    "height": 600,
+    "title": "FichasOP",
+    "icon": "https://theboinas.github.io/OWLBEAR/icon.svg",
+    "popover": "https://theboinas.github.io/OWLBEAR/index.html",
+    "height": 620,
     "width": 400
   }
 }
