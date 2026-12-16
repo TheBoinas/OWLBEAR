@@ -1,12 +1,12 @@
 {
-  "name": "FichasOP - Owlbear Sync",
+  "name": "FichasOP",
   "version": "1.0.0",
   "manifest_version": 1,
   "action": {
     "title": "FichasOP",
     "icon": "https://theboinas.github.io/OWLBEAR/icon.svg",
-    "popover": "https://theboinas.github.io/OWLBEAR/index.html",
-    "height": 620,
-    "width": 400
+    "popover": "https://fichasop.com",
+    "height": 700,
+    "width": 450
   }
 }
